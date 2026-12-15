@@ -1,12 +1,377 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MESSE</title>
+    <title>MESSE — Molecular Encoded Storage for Space Exploration</title>
+    <meta
+      name="description"
+      content="MESSE encoded a Thai song into 640 base pairs of DNA and flew it past the edge of space on Blue Origin NS-13."
+    />
+    <meta name="theme-color" content="#070708" />
+    <link rel="stylesheet" href="https://use.typekit.net/ayj4ilb.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23070708' width='32' height='32'/%3E%3Cpath d='M8 22c4-8 12-8 16 0' stroke='%23e6d3b0' fill='none'/%3E%3Cpath d='M8 12c4 8 12 8 16 0' stroke='%239fd4ff' fill='none'/%3E%3C/svg%3E" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
-    <script src="script.js"></script>
+    <header class="nav">
+      <a class="brand" href="#top">MESSE</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#mission" data-lang="th">ภารกิจ</a>
+        <a href="#mission" data-lang="en">Mission</a>
+        <a href="#storage" data-lang="th">การเก็บ</a>
+        <a href="#storage" data-lang="en">Storage</a>
+        <a href="#payload" data-lang="th">เพย์โหลด</a>
+        <a href="#payload" data-lang="en">Payload</a>
+        <a href="#people" data-lang="th">ผู้คน</a>
+        <a href="#people" data-lang="en">People</a>
+      </nav>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-setlang="th">TH</button>
+        <button type="button" data-setlang="en">EN</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">NS-13 · 13.10.2020 · 20:35</p>
+        <h1>MESSE</h1>
+        <p class="lede">
+          Molecular Encoded Storage<br />for Space Exploration
+        </p>
+        <p class="sub" data-lang="th">
+          ส่งเพลงความฝันกับจักรวาลขึ้นไปให้พ้นเส้นของท้องฟ้า ในรูปของดีเอ็นเอความยาว 640 คู่เบส แล้วให้มันกลับลงมาที่โลก
+        </p>
+        <p class="sub" data-lang="en">
+          A Thai song, written into 640 base pairs of DNA, carried past the edge of the sky and brought home again.
+        </p>
+        <p class="scroll-hint" data-lang="th">เลื่อนเพื่อเปิดเพย์โหลด</p>
+        <p class="scroll-hint" data-lang="en">Scroll to open the payload</p>
+      </section>
+
+      <section class="section" id="mission">
+        <div class="split wide">
+          <h2 class="rise" data-lang="th">ศิลปะกับวิทยาศาสตร์<br />เคยเป็นเรื่องเดียวกัน</h2>
+          <h2 class="rise" data-lang="en">Art and science<br />were once one study.</h2>
+          <div class="rise">
+            <p class="sub" data-lang="th">
+              ทั้งคู่เคยชื่อปรัชญาธรรมชาติ ก่อนถูกแยกจากกันในยุคปฏิวัติอุตสาหกรรม ภารกิจนี้ตั้งใจพาทั้งสองกลับมาอยู่ที่จุดตัดเดิม เพื่อให้มนุษย์ส่งต่อสิ่งที่รู้ ในรูปแบบที่ชีวิตเองรู้จักเก็บรักษาไว้
+            </p>
+            <p class="sub" data-lang="en">
+              They were once called natural philosophy, then split apart by the industrial age. This mission puts them back on the same table, and asks life’s own molecule to carry a human message.
+            </p>
+            <p class="sub" data-lang="th">
+              ดีเอ็นเอและหน่วยความจำดิจิทัลทำหน้าที่คล้ายกัน ต่างกันที่มาตราส่วน อันหนึ่งมนุษย์สร้างขึ้น อีกอันหนึ่งสร้างมนุษย์
+            </p>
+            <p class="sub" data-lang="en">
+              DNA and digital memory do the same job at different scales. One is made by humans. The other makes humans.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Mission facts">
+        <div class="stat"><b>1U</b><span data-lang="th">ลูกบาศก์ 10 × 10 × 10 ซม.</span><span data-lang="en">A 10 × 10 × 10 cm cube</span></div>
+        <div class="stat"><b>42</b><span data-lang="th">หลอด PCR กันรั่วสองชั้น</span><span data-lang="en">PCR tubes, double sealed</span></div>
+        <div class="stat"><b>640</b><span data-lang="th">คู่เบส สำหรับทั้งเพลง</span><span data-lang="en">Base pairs for the whole song</span></div>
+        <div class="stat"><b>100+</b><span data-lang="th">กิโลเมตร เหนือเส้นคาร์มาน</span><span data-lang="en">Kilometres, past the Kármán line</span></div>
+      </section>
+
+      <section class="section">
+        <div class="narrow rise">
+          <p class="kicker" data-lang="th">เพลง</p>
+          <p class="kicker" data-lang="en">The song</p>
+          <h2 data-lang="th">ความฝันกับจักรวาล</h2>
+          <h2 data-lang="en">The Dream and the Universe</h2>
+          <p data-lang="th">
+            เพลงของ Bodyslam ถามถึงผู้สร้าง ถึงชีวิตที่บ้างสมบูรณ์ บ้างเจ็บปวด และสั้นเหลือเกินเมื่อวางข้างเวลาของจักรวาล สิ่งที่ยังเหลือคือความหวัง ซึ่งเพลงบอกว่าถูกเขียนไว้ในตัวเราทุกคน
+          </p>
+          <p data-lang="en">
+            Bodyslam’s song asks who writes a life: whole, hurting, and brief beside the age of the universe. What remains is hope, which the lyric says is already written into every one of us.
+          </p>
+          <p class="note" data-lang="th">โน้ตของเพลงถูกย่อให้พอสำหรับทดลอง แล้วส่งเข้าอัลกอริทึมของทีม เสียงต้นฉบับยังเป็นของศิลปิน</p>
+          <p class="note" data-lang="en">The score was reduced to a proof-of-concept notation, then passed through the team’s encoder. The recording itself stays with the artists.</p>
+        </div>
+      </section>
+
+      <section class="pin" id="storage">
+        <div class="pin-sticky">
+          <div class="steps">
+            <article class="step is-on" data-encode="0">
+              <span class="index">01</span>
+              <h3 data-lang="th">โน้ต สู่เลขฐานสอง</h3>
+              <h3 data-lang="en">Notes become bits</h3>
+              <p data-lang="th">สัญลักษณ์ดนตรีหนึ่งตัวใช้ 6 บิต พอสำหรับโน้ตสี่ช่วงคู่แปด และเครื่องหมายที่จำเป็น แล้วบีบอัดท่อนที่ซ้ำ</p>
+              <p data-lang="en">Six bits name one musical symbol. Enough for four octaves and the marks a score needs. Repeated phrases are compressed first.</p>
+            </article>
+            <article class="step" data-encode="1">
+              <span class="index">02</span>
+              <h3 data-lang="th">สองบิต สู่หนึ่งเบส</h3>
+              <h3 data-lang="en">Two bits, one base</h3>
+              <p data-lang="th">สายบิตถูกจับคู่เข้ากับ A, C, G และ T เบสสี่ตัวคือสถานะสี่แบบ ไม่ต่างจาก 0 กับ 1 เพียงแต่โมเลกุลเป็นคนถือ</p>
+              <p data-lang="en">The bit string is mapped onto A, C, G and T. Four bases, four states. Binary, held by a molecule.</p>
+            </article>
+            <article class="step" data-encode="2">
+              <span class="index">03</span>
+              <h3 data-lang="th">ซ่อมสิ่งที่อวกาศทำพัง</h3>
+              <h3 data-lang="en">Repair what space breaks</h3>
+              <p data-lang="th">Reed–Solomon ชุดเดียวกับที่ใช้ในคิวอาร์โค้ด ถูกย่อให้ทำงานระดับโมเลกุล พาริตี้ชุดนี้กู้คำได้แปดคำ และในการทดสอบ คืนข้อมูลได้ครบในช่วงการกลายหนึ่งจุดสองห้าเปอร์เซ็นต์แรก</p>
+              <p data-lang="en">Reed–Solomon, the code inside a QR code, scaled down to a molecule. This parity restores eight words. In their test, the first 1.25% of random mutation came back intact.</p>
+            </article>
+            <article class="step" data-encode="3">
+              <span class="index">04</span>
+              <h3 data-lang="th">ทำให้สายแข็งพอจะบิน</h3>
+              <h3 data-lang="en">Make the strand strong enough to fly</h3>
+              <p data-lang="th">ก่อนแปลงเป็นเบส สายบิตถูก XOR กับสายสุ่มจาก Xorshift เมล็ดคือวันเกิดและวันตายของ Carl Sagan, 9 พฤศจิกายน 1934 และ 20 ธันวาคม 1996 เพื่อไม่ให้เบสชนิดเดียวเกาะกันยาวจนสายอ่อน</p>
+              <p data-lang="en">Before the bases are written, the bits are mixed with an Xorshift stream. The seeds are Carl Sagan’s dates, 9 November 1934 and 20 December 1996, so no base runs long enough to weaken the strand.</p>
+            </article>
+          </div>
+          <canvas id="helix" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <div class="tape" id="tape" aria-hidden="true"></div>
+
+      <section class="section">
+        <div class="narrow">
+          <p class="kicker">640 bp</p>
+          <h2 data-lang="th">ทั้งเพลง อยู่ในความยาวที่แบคทีเรียใช้เป็นเพียงเศษเสี้ยว</h2>
+          <h2 data-lang="en">A whole song, in a fraction of a bacterium.</h2>
+          <p class="sequence" id="sequence"></p>
+          <p class="note" data-lang="th">สายนี้คือผลจากอัลกอริทึม E. coli มีดีเอ็นเอเกือบ 4 ล้านคู่เบส เพลงนี้อยู่ใน 640</p>
+          <p class="note" data-lang="en">This is the algorithmic strand. E. coli carries nearly four million base pairs. The song fits in 640.</p>
+        </div>
+      </section>
+
+      <section class="section" id="experiments">
+        <div class="wide">
+          <p class="kicker" data-lang="th">สองการทดลอง หนึ่งคำถาม</p>
+          <p class="kicker" data-lang="en">Two experiments, one question</p>
+          <h2 data-lang="th">ข้อมูลยังอ่านได้ หลังกลับจากอวกาศหรือไม่</h2>
+          <h2 data-lang="en">Can the message still be read after the flight?</h2>
+          <div class="columns" style="margin-top: 48px">
+            <article class="card">
+              <h3>Gibson Assembly</h3>
+              <p data-lang="th">ดีเอ็นเอถูกสังเคราะห์เป็นสามชิ้นที่ประกอบเองได้ ทั้งสายที่ประกอบแล้วและชิ้นที่ยังแยก ถูกส่งขึ้นไปด้วยกัน เมื่อกลับลงมา ทีมดูความเสียหายจากรังสี สภาวะไร้น้ำหนัก และแรงสั่นของจรวด แล้วลองถอดรหัส</p>
+              <p data-lang="en">The strand was synthesised as three fragments that can assemble themselves. Both the finished molecule and the separate pieces flew. Back on Earth, the team looked for damage from radiation, weightlessness and the violence of launch, then tried to decode it.</p>
+            </article>
+            <article class="card">
+              <h3 data-lang="th">ความปลอดภัยทางชีวภาพ</h3>
+              <h3 data-lang="en">A biosecurity question</h3>
+              <p data-lang="th">อีกชุดซ่อนข้อความดีเอ็นเอไว้บนของธรรมดาในงานอวกาศ ผ้า แผ่นไมลาร์ ทองคำเปลว และเส้นพลาสติกสำหรับพิมพ์สามมิติ ถ้าข้อความยังอ่านได้ แปลว่าของที่ดูไม่มีพิษมีภัยก็อาจพาข้อมูลชีวภาพขึ้นไปได้ นี่คือการถามว่าเราจะตรวจมันเจอได้อย่างไร</p>
+              <p data-lang="en">A second set hid the same message on ordinary spaceflight materials: cloth, mylar, gold leaf and a piece of 3D-print filament. If it can still be read, an ordinary object can carry a biological message. The question is how to notice.</p>
+            </article>
+          </div>
+          <div class="columns" style="margin-top: 36px">
+            <figure class="frame">
+              <div class="frame-ph"><span data-lang="th">ภาพการทดลอง</span><span data-lang="en">Experiment photograph</span></div>
+              <figcaption data-lang="th">เจลอิเล็กโทรโฟรีซิสยืนยันสายประมาณ 640 คู่เบส จะใส่ภาพจริงภายหลัง</figcaption>
+              <figcaption data-lang="en">Gel electrophoresis confirmed a band near 640 base pairs. Photograph to come.</figcaption>
+            </figure>
+            <figure class="frame">
+              <div class="frame-ph"><span data-lang="th">แผนภาพภารกิจ</span><span data-lang="en">Mission diagram</span></div>
+              <figcaption data-lang="th">จากโน้ต สู่เบส สู่หลอด สู่ยาน</figcaption>
+              <figcaption data-lang="en">From a note, to a base, to a tube, to the vehicle.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="payload" id="payload">
+        <div class="payload-sticky">
+          <div class="steps">
+            <article class="step is-on" data-step="0">
+              <span class="index">01</span>
+              <h3 data-lang="th">หนึ่งยูนิต</h3>
+              <h3 data-lang="en">One unit</h3>
+              <p data-lang="th">โครงพิมพ์สามมิติทั้งก้อน แล้วแบ่งเป็นช่องที่ถอดกลับมาใช้ใหม่ได้ ผ่านการทดสอบแรงสั่นแบบสุ่มก่อนขึ้นบิน</p>
+              <p data-lang="en">A 3D-printed unibody, cut into modules that can fly again. It passed a random-vibration test before anyone trusted it to a rocket.</p>
+            </article>
+            <article class="step" data-step="1">
+              <span class="index">02</span>
+              <h3 data-lang="th">ฝาที่เป็นคำแถลง</h3>
+              <h3 data-lang="en">A lid that is a statement</h3>
+              <p data-lang="th">แผ่นบนวาดใหม่จาก Vitruvian Man เป็นมนุษย์ที่ไม่ระบุเพศ กางแขน ยกมือไหว้ และผลักกรอบที่ขังตัวเอง ขณะมองไปที่ดวงจันทร์กับดาวอังคาร</p>
+              <p data-lang="en">The top plate redraws Leonardo’s figure as a person of no named gender: arms open, palms together, pushing the frame that holds them, eyes on the Moon and Mars.</p>
+            </article>
+            <article class="step" data-step="2">
+              <span class="index">03</span>
+              <h3 data-lang="th">กล้องมุมกว้าง</h3>
+              <h3 data-lang="en">The wide camera</h3>
+              <p data-lang="th">เพย์โหลดกึ่งแอกทีฟ รับสัญญาณง่าย ๆ จากคอมพิวเตอร์บนยาน แล้วให้กล้องตัวเล็กบันทึกวินาทีที่หลอดทั้งชุดอยู่ในอวกาศ</p>
+              <p data-lang="en">Semi-active. A simple signal from the vehicle computer wakes a small ultra-wide camera for the seconds that matter.</p>
+            </article>
+            <article class="step" data-step="3">
+              <span class="index">04</span>
+              <h3 data-lang="th">ไดโนเสาร์ไร้น้ำหนัก</h3>
+              <h3 data-lang="en">The zero-g dinosaur</h3>
+              <p data-lang="th">หุ่นเล็กที่ลอยได้ คือเครื่องบอกว่าถึงอวกาศแล้ว ถอดแบบจากไดโนเสาร์ของพิพิธภัณฑ์สิรินธร จังหวัดกาฬสินธุ์ เมื่อแยกขั้นและถึงจุดสูงสุด มันจะไม่ตก</p>
+              <p data-lang="en">A small figure that can float is the zero-gravity indicator. Modelled from a dinosaur at the Sirindhorn Museum in Kalasin. At stage separation and apogee, it stops falling.</p>
+            </article>
+            <article class="step" data-step="4">
+              <span class="index">05</span>
+              <h3 data-lang="th">สี่สิบสองหลอด</h3>
+              <h3 data-lang="en">Forty-two tubes</h3>
+              <p data-lang="th">หลอด PCR สองชั้น บรรจุสายที่ประกอบแล้ว ชิ้นส่วนที่รอประกอบ และวัสดุที่ซ่อนข้อความไว้ ทั้งหมดอยู่ในระยะที่กล้องมองเห็น</p>
+              <p data-lang="en">PCR tubes in a double anti-leak rack. Assembled strands, fragments still waiting, and the hidden-message materials. All of it inside the camera’s view.</p>
+            </article>
+            <article class="step" data-step="5">
+              <span class="index">06</span>
+              <h3 data-lang="th">เขียนโดยวิศวกรไทย</h3>
+              <h3 data-lang="en">Built in Thailand</h3>
+              <p data-lang="th">โครงสร้าง อิเล็กทรอนิกส์ และซอฟต์แวร์บนยาน ออกแบบให้ทำงานร่วมกับ New Shepard ของ Blue Origin โดยการสนับสนุนของ mu Space</p>
+              <p data-lang="en">Structure, electronics and flight software, designed to ride Blue Origin’s New Shepard, with support from mu Space.</p>
+            </article>
+          </div>
+          <div class="payload-view">
+            <canvas id="payload-canvas" aria-label="MESSE payload"></canvas>
+            <p class="payload-status">
+              <span class="wait" data-lang="th">กำลังเปิดแบบสามมิติ</span>
+              <span class="wait" data-lang="en">Opening the model</span>
+              <span class="missing" data-lang="th">ยังโหลดแบบไม่สำเร็จ</span>
+              <span class="missing" data-lang="en">The model did not load</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="flight">
+        <div class="wide split">
+          <div>
+            <p class="kicker" data-lang="th">การบิน</p>
+            <p class="kicker" data-lang="en">The flight</p>
+            <h2 data-lang="th">ขึ้นไปแล้ว<br />และกลับลงมา</h2>
+            <h2 data-lang="en">It went up.<br />It came back.</h2>
+            <p data-lang="th">13 ตุลาคม 2020 เวลา 20:35 น. เพย์โหลดเดินทางกับ New Shepard เที่ยวบิน NS-13 สูงเกิน 100 กิโลเมตร ซึ่งเป็นนิยามของอวกาศ แล้วตกลงจอด ความฝันกับจักรวาลกลายเป็นเพลงไทยเพลงแรกที่ขึ้นไปในรูปของหน่วยความจำโมเลกุล</p>
+            <p data-lang="en">On 13 October 2020 at 20:35 ICT the payload flew on New Shepard NS-13, above 100 kilometres, the working edge of space, and landed again. In this form, The Dream and the Universe was the first Thai song carried as molecular memory.</p>
+          </div>
+          <figure class="frame">
+            <div class="frame-ph"><span data-lang="th">ภาพจากภายในเพย์โหลด</span><span data-lang="en">Frame from inside the payload</span></div>
+            <figcaption data-lang="th">ในภาพบินจริง เงาของไดโนเสาร์ลอยอยู่ด้านหลังหลอด จะใส่ภาพภายหลัง</figcaption>
+            <figcaption data-lang="en">In the flight frame, the dinosaur’s shadow floats behind the tubes. Image to come.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wide">
+          <p class="kicker" data-lang="th">แผ่นสัญลักษณ์</p>
+          <p class="kicker" data-lang="en">The plate</p>
+          <h2 data-lang="th">สามคำ ที่แผ่นนั้นพูด</h2>
+          <h2 data-lang="en">Three words the plate is saying</h2>
+          <div class="words">
+            <article>
+              <h3>Analytical</h3>
+              <p data-lang="th">คิดเป็นขั้น มีที่มา ใช้แก้ปัญหาที่ชีวิตยื่นมาให้</p>
+              <p data-lang="en">A mind that shows its work, and uses that work on the problems life actually offers.</p>
+            </article>
+            <article>
+              <h3>Humble</h3>
+              <p data-lang="th">ยิ่งมองจักรวาล ยิ่งเห็นว่าตัวเองเล็ก คาร์ล เซแกนใช้ข้อนี้สอนให้เรารักคนที่อยู่ข้างกัน</p>
+              <p data-lang="en">The more astronomy you learn, the smaller you become. Carl Sagan thought that was how people learn to care for each other.</p>
+            </article>
+            <article>
+              <h3>Explorative</h3>
+              <p data-lang="th">กางแขน ก้าวออกจากขีดที่ชีววิทยาและสังคมขีดไว้</p>
+              <p data-lang="en">Arms open. A step past the limit biology and society drew first.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote">
+        <p class="kicker" data-lang="th">ท่อนที่ภารกิจยกให้</p>
+        <p class="kicker" data-lang="en">The line the mission keeps</p>
+        <h2 data-lang="th">ทุกคืนในคุกสีคราม<br />เพียงความฝันก็สุขใจ</h2>
+        <h2 data-lang="en">Every night in a blue prison,<br />a dream is enough joy.</h2>
+        <p data-lang="th">จากความฝันกับจักรวาล โดย อภิสิทธิ์ วงศ์มาลี และ Bodyslam ภารกิจนี้ขอมอบแด่นักวิทยาศาสตร์ไทยที่ทำงานอยู่หลังความสำเร็จของมนุษย์ครั้งแล้วครั้งเล่า</p>
+        <p data-lang="en">From The Dream and the Universe, by Artiwara Kongmalai and Bodyslam. Offered to the Thai scientists who keep standing behind the next human success.</p>
+      </section>
+
+      <section class="section" id="people">
+        <div class="wide">
+          <p class="kicker" data-lang="th">ผู้ทำภารกิจ</p>
+          <p class="kicker" data-lang="en">The people</p>
+          <h2 data-lang="th">ชื่อที่ควรอยู่บนแผ่นเดียวกัน</h2>
+          <h2 data-lang="en">Names that belong on the same plate</h2>
+          <div class="people" style="margin-top: 48px">
+            <div>
+              <h3 data-lang="th">ภารกิจ</h3>
+              <h3 data-lang="en">Mission</h3>
+              <p class="person"><b>Nattanon Dungsunenarn</b><span data-lang="th">ผู้จัดการภารกิจร่วม</span><span data-lang="en">Co-mission manager</span></p>
+              <p class="person"><b>Pat Pataranutaporn</b><span data-lang="th">ผู้จัดการภารกิจร่วม, MIT Media Lab</span><span data-lang="en">Co-mission manager, MIT Media Lab</span></p>
+              <p class="person"><b>Chayapatr Archiwaranguprok</b><span data-lang="th">ออกแบบอัลกอริทึม</span><span data-lang="en">Algorithm design</span></p>
+              <p class="person"><b>Prompt Suatim</b><span data-lang="th">หัวหน้าเทคโนโลยีชีวภาพ</span><span data-lang="en">Lead biotechnologist</span></p>
+              <p class="person"><b>Saran Seehanam</b><span data-lang="th">หัวหน้าวิศวกร, ออกแบบเพย์โหลด</span><span data-lang="en">Lead engineer, payload design</span></p>
+              <p class="person"><b>Phoomparin Mano</b><span data-lang="th">ซอฟต์แวร์การบินและอิเล็กทรอนิกส์</span><span data-lang="en">Flight software and electronics</span></p>
+              <p class="person"><b>Patcharapol Sankaew</b><span data-lang="th">ซอฟต์แวร์การบินและอิเล็กทรอนิกส์</span><span data-lang="en">Flight software and electronics</span></p>
+            </div>
+            <div>
+              <h3 data-lang="th">วิจัยและบูรณาการ</h3>
+              <h3 data-lang="en">Research and integration</h3>
+              <p class="person"><b>Watcharin Unwet</b><span data-lang="th">นักเทคโนโลยีชีวภาพ</span><span data-lang="en">Biotechnologist</span></p>
+              <p class="person"><b>Chottiwatt Jittprasong</b><span data-lang="th">เอกสารและผู้จัดการบูรณาการ</span><span data-lang="en">Documents, integration manager</span></p>
+              <p class="person"><b>Pakpoom Subsoontorn</b><span data-lang="th">ที่ปรึกษา, มหาวิทยาลัยนเรศวร</span><span data-lang="en">Advisor, Naresuan University</span></p>
+              <p class="person"><b>Puey Ounjai</b><span data-lang="th">ที่ปรึกษา, มหาวิทยาลัยมหิดล</span><span data-lang="en">Advisor, Mahidol University</span></p>
+              <p class="person"><b>Werasak Surareungchai</b><span data-lang="th">ที่ปรึกษา</span><span data-lang="en">Advisor</span></p>
+              <p class="person"><b>Supanat March Limjitti</b><span data-lang="th">วิศวกรบูรณาการ, mu Space</span><span data-lang="en">Integration engineer, mu Space</span></p>
+              <p class="person"><b>Borinot Hongdilokkul</b><span data-lang="th">วิศวกรบูรณาการ</span><span data-lang="en">Integration engineer</span></p>
+              <p class="person"><b>Phurit Pookayaporn</b><span data-lang="th">วิศวกรบูรณาการ</span><span data-lang="en">Integration engineer</span></p>
+              <p class="person"><b>Grin Rhothjirathanin</b><span data-lang="th">ผู้ประสานงานหลัก</span><span data-lang="en">Main contact</span></p>
+              <p class="person"><b>Nunticha Sirinak</b><span data-lang="th">ผู้ประสานงานหลัก</span><span data-lang="en">Main contact</span></p>
+            </div>
+            <div>
+              <h3 data-lang="th">ศิลปะ สื่อ และเพลง</h3>
+              <h3 data-lang="en">Art, media, and the song</h3>
+              <p class="person"><b>Artiwara Kongmalai</b><span data-lang="th">นักร้องนำ Bodyslam</span><span data-lang="en">Lead vocalist, Bodyslam</span></p>
+              <p class="person"><b>Poonsak Jaturaboon</b><span data-lang="th">โปรดิวเซอร์</span><span data-lang="en">Producer</span></p>
+              <p class="person"><b>Natthaporn Kobkulkalyakorn</b><span data-lang="th">ถอดโน้ตเพลง</span><span data-lang="en">Musical notation</span></p>
+              <p class="person"><b>Suravech Suteethorn</b><span data-lang="th">แบบจำลองไดโนเสาร์</span><span data-lang="en">Dinosaur model</span></p>
+              <p class="person"><b>Chanud Sithipreedanant</b><span data-lang="th">ศิลปินและสื่อ</span><span data-lang="en">Artist and media</span></p>
+              <p class="person"><b>Kornthong Wiriyasawetkul</b><span data-lang="th">สื่อสาร</span><span data-lang="en">Communication</span></p>
+              <p class="person"><b>Henry Tan</b><span data-lang="th">จุดเชื่อม Ars Electronica 2020</span><span data-lang="en">Ars Electronica 2020 contact</span></p>
+              <p class="person"><b>James Yenbamroong</b><span data-lang="th">mu Space</span><span data-lang="en">mu Space</span></p>
+            </div>
+          </div>
+          <p class="note" style="margin-top: 28px" data-lang="th">
+            รวมถึง Panjaporn Wongpayak, Orapan Meesungnoen, Issadaorn Kulsantao, Chamikorn Phiwla-oung, Sethanant Pipatpakorn, Poonyapa Vitoorapakorn, Natthakorn Chantratikul, Wares Chancharoen, Potiwat Ngamkajornwiwat, Prapanpong Damsongsaeng, Nottapon Boonprakob, Yossawat Sittiwong, Jitsupa Chin และทีมจาก Genie Records, Space Zab, Digilife และ Spin9
+          </p>
+          <p class="note" style="margin-top: 28px" data-lang="en">
+            Also Panjaporn Wongpayak, Orapan Meesungnoen, Issadaorn Kulsantao, Chamikorn Phiwla-oung, Sethanant Pipatpakorn, Poonyapa Vitoorapakorn, Natthakorn Chantratikul, Wares Chancharoen, Potiwat Ngamkajornwiwat, Prapanpong Damsongsaeng, Nottapon Boonprakob, Yossawat Sittiwong, Jitsupa Chin, and the teams at Genie Records, Space Zab, Digilife and Spin9.
+          </p>
+          <div class="marks">
+            <span>Spaceth.co</span>
+            <span>FREAK Lab</span>
+            <span>mu Space</span>
+            <span>MIT Media Lab</span>
+            <span>Mahidol</span>
+            <span>Naresuan</span>
+            <span>Sirindhorn Museum</span>
+            <span>Bodyslam</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>MESSE · Spaceth.co</div>
+      <div>
+        <a href="https://things.from.pub/messe.pdf">Paper</a>
+        ·
+        <a href="https://github.com/spaceth/goldenrecord">Encoder</a>
+        ·
+        <a href="https://github.com/spaceth/messe">Repository</a>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
