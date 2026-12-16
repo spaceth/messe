@@ -1,4 +1,6 @@
-import { initPayload } from "./payload.js";
+import { initHero, initPayload } from "./payload.js?v=33";
+import { initEncode, syncScore } from "./encode.js";
+import { initPatch } from "./patch.js";
 
 const SEQ =
   "AGGTGTATGAGGATCGGGTAGGCCCGCATGGACAAAGACAGGACTTTGTACTGCTATCCTGATCGATATGTTGGACACTGGCTTTTTAGCGTCGAAAGGCATAACAAAGTTCCGTGGCCAATGTAACTTGAGCCTGATGTCCTGTGGGAGAATTGCATATGAGAACACCATGTCCGCAGATAGCTATCTCTCGTCGGATGTTCCGTCGTTACGGGTGAGAGGAGAGGCCGTAAACACAGCATGTGAAGGATAGGCCACAATCTGTCTGTAAGTTAGAACTAGAGCTTGCAAGATTTTGTAATGTAGAAAAACGAATATACTAGCATGAACTCCCGCTGGGTTAATTCAGGGCACGCATGTCCTGTAAAGGCGGCCCGTGACTCCAGACACAGAGTTAGCTAACCTCCCAGTCGCGATACCCGGGAATATGATCGGCCTCCAAGTACGACCAGCATCCGAGGTATCCGGAATGCTACCATTGCTGCCGAGGGGTGACCTATCGTTGGGTCTCACTTGAGGGGTGAACACGCTAGACCCGTGTACATTTTGCTGGGCAACGCAAGACCCACGACGAAACACCAATTTTTTTGGATGCAAGTAGAATCAACGAGGGGGAGTATTTGTGTTTACGAAATCGCTA";
@@ -71,13 +73,15 @@ function initHelix() {
     const h = canvas.clientHeight;
     ctx.clearRect(0, 0, w, h);
     const p = progress();
-    const step = Math.min(3, Math.floor(p * 4));
-    document.querySelectorAll("[data-encode]").forEach((el) => {
-      el.classList.toggle("is-on", Number(el.dataset.encode) === step);
+    const step = Math.min(5, Math.floor(p * 6));
+    document.querySelectorAll("[data-encode], [data-scene]").forEach((el) => {
+      const value = el.dataset.encode ?? el.dataset.scene;
+      el.classList.toggle("is-on", Number(value) === step);
     });
+    syncScore(step);
 
     const amp = Math.min(w, h) * 0.16;
-    const mid = w * (w < 800 ? 0.5 : 0.58);
+    const mid = w * 0.5;
     const top = h * 0.08;
     const bot = h * 0.92;
     const count = 42;
@@ -120,24 +124,6 @@ function initHelix() {
       ctx.globalAlpha = 1;
     }
 
-    if (step >= 2) {
-      const broken = [8, 17, 29];
-      broken.forEach((i) => {
-        const u = i / (count - 1);
-        const y = top + (bot - top) * u;
-        const a = phase + u * Math.PI * 5.2;
-        const x = mid + Math.sin(a) * amp;
-        const healed = step >= 3;
-        ctx.globalAlpha = healed ? 0.9 : 0.35 + Math.sin(time * 6 + i) * 0.35;
-        ctx.strokeStyle = healed ? "#ffffff" : "rgba(255,255,255,0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(x, y, 14, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-        ctx.lineWidth = 1.4;
-      });
-    }
   }
 
   function loop() {
@@ -184,5 +170,8 @@ function initNav() {
 initNav();
 initSequence();
 initReveal();
+initEncode();
 initHelix();
+initHero(document.getElementById("hero-canvas"));
 initPayload(document.getElementById("payload-canvas"));
+initPatch();

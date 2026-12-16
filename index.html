@@ -42,6 +42,10 @@
 
     <main id="top">
       <section class="hero">
+        <div class="hero-stage" aria-hidden="true">
+          <canvas id="hero-canvas"></canvas>
+        </div>
+        <div class="hero-copy">
         <p class="eyebrow">NS-13 · 13.10.2020 · 20:35</p>
         <h1>MESSE</h1>
         <p class="lede">
@@ -55,6 +59,7 @@
         </p>
         <p class="scroll-hint" data-lang="th">เลื่อนเพื่อเปิดเพย์โหลด</p>
         <p class="scroll-hint" data-lang="en">Scroll to open the payload</p>
+        </div>
       </section>
 
       <section class="section" id="mission">
@@ -107,34 +112,153 @@
           <div class="steps">
             <article class="step is-on" data-encode="0">
               <span class="index">01</span>
-              <h3 data-lang="th">โน้ต สู่เลขฐานสอง</h3>
-              <h3 data-lang="en">Notes become bits</h3>
-              <p data-lang="th">สัญลักษณ์ดนตรีหนึ่งตัวใช้ 6 บิต พอสำหรับโน้ตสี่ช่วงคู่แปด และเครื่องหมายที่จำเป็น แล้วบีบอัดท่อนที่ซ้ำ</p>
-              <p data-lang="en">Six bits name one musical symbol. Enough for four octaves and the marks a score needs. Repeated phrases are compressed first.</p>
+              <h3 data-lang="th">ทั้งเพลง เป็นสายเดียว</h3>
+              <h3 data-lang="en">The whole song, one string</h3>
+              <p data-lang="th">แต่ละช่องคือโน้ตกับช่วงคู่แปด เช่น E2 หรือ F#2 หรือเป็นเครื่องหมายจังหวะ H0 ยืดโน้ตก่อนหน้าเป็นสองเท่า H1 เป็นสี่เท่า H2 เป็นแปดเท่า S0 กับ S1 แบ่งท่อน และ U0 ยืดอีกครึ่งหนึ่ง</p>
+              <p data-lang="en">Each token is a pitch and an octave, E2 or F#2, or a mark. H0 holds the previous note twice as long, H1 four times, H2 eight. S0 and S1 cut a section. U0 adds half the length again.</p>
             </article>
             <article class="step" data-encode="1">
               <span class="index">02</span>
-              <h3 data-lang="th">สองบิต สู่หนึ่งเบส</h3>
-              <h3 data-lang="en">Two bits, one base</h3>
-              <p data-lang="th">สายบิตถูกจับคู่เข้ากับ A, C, G และ T เบสสี่ตัวคือสถานะสี่แบบ ไม่ต่างจาก 0 กับ 1 เพียงแต่โมเลกุลเป็นคนถือ</p>
-              <p data-lang="en">The bit string is mapped onto A, C, G and T. Four bases, four states. Binary, held by a molecule.</p>
+              <h3 data-lang="th">ท่อนซ้ำ เหลือเพียงกุญแจ</h3>
+              <h3 data-lang="en">A repeated phrase becomes a key</h3>
+              <p data-lang="th">ตัวบีบอัดเก็บท่อนที่เรียกกลับแล้วประหยัดที่สุดไว้ครั้งเดียว ท่อนเปิดของเพลงนี้ซ้ำสี่ครั้ง ที่เหลือเป็น R0 กุญแจแบบนี้มีได้แปดดอก จาก R0 ถึง R7</p>
+              <p data-lang="en">The compressor stores, once, the phrase that saves the most when it is called back. The opening repeats four times. The later copies become R0. Eight keys exist, R0 through R7.</p>
             </article>
             <article class="step" data-encode="2">
               <span class="index">03</span>
-              <h3 data-lang="th">ซ่อมสิ่งที่อวกาศทำพัง</h3>
-              <h3 data-lang="en">Repair what space breaks</h3>
-              <p data-lang="th">Reed–Solomon ชุดเดียวกับที่ใช้ในคิวอาร์โค้ด ถูกย่อให้ทำงานระดับโมเลกุล พาริตี้ชุดนี้กู้คำได้แปดคำ และในการทดสอบ คืนข้อมูลได้ครบในช่วงการกลายหนึ่งจุดสองห้าเปอร์เซ็นต์แรก</p>
-              <p data-lang="en">Reed–Solomon, the code inside a QR code, scaled down to a molecule. This parity restores eight words. In their test, the first 1.25% of random mutation came back intact.</p>
+              <h3 data-lang="th">หกบิต ต่อหนึ่งสัญลักษณ์</h3>
+              <h3 data-lang="en">Six bits, one symbol</h3>
+              <p data-lang="th">สี่บิตแรกคือระดับเสียง C คือ 0000 ถึง B คือ 1011 โน้ตชาร์ปอยู่ระหว่างตัวอักษร อีกสองบิตคือช่วงคู่แปด เพลงนี้ใช้ช่วง 2 ถึง 5 เครื่องหมายเริ่มที่ 110000 จึงไม่ไปปนกับโน้ต หกบิตพอดีสามเบส</p>
+              <p data-lang="en">Four bits name the pitch, C as 0000 through B as 1011, sharps between the letters. Two more bits name the octave. This song uses 2 through 5. Marks begin at 110000, so a hold is never read as a note. Six bits is three bases.</p>
             </article>
             <article class="step" data-encode="3">
               <span class="index">04</span>
-              <h3 data-lang="th">ทำให้สายแข็งพอจะบิน</h3>
-              <h3 data-lang="en">Make the strand strong enough to fly</h3>
-              <p data-lang="th">ก่อนแปลงเป็นเบส สายบิตถูก XOR กับสายสุ่มจาก Xorshift เมล็ดคือวันเกิดและวันตายของ Carl Sagan, 9 พฤศจิกายน 1934 และ 20 ธันวาคม 1996 เพื่อไม่ให้เบสชนิดเดียวเกาะกันยาวจนสายอ่อน</p>
-              <p data-lang="en">Before the bases are written, the bits are mixed with an Xorshift stream. The seeds are Carl Sagan’s dates, 9 November 1934 and 20 December 1996, so no base runs long enough to weaken the strand.</p>
+              <h3 data-lang="th">สิบหกไบต์สำหรับซ่อม</h3>
+              <h3 data-lang="en">Sixteen bytes to repair</h3>
+              <p data-lang="th">สายบิตถูกตัดเป็นไบต์ละแปดบิต Reed–Solomon ชุดเดียวกับในคิวอาร์โค้ด เติมพาริตี้สิบหกไบต์บนฟิลด์แปดบิต ถ้ารังสีพลิกสัญลักษณ์ ไบต์ชุดนี้เอามันกลับมา ในการทดสอบ ข้อมูลคืนครบในช่วงการกลายแบบสุ่ม 1.25% แรก</p>
+              <p data-lang="en">The bits are cut into bytes of eight. Reed–Solomon, the code inside a QR code, appends sixteen parity bytes on an eight-bit field. If radiation flips a symbol, those bytes put it back. In the team’s test, the first 1.25% of random mutation came back intact.</p>
+            </article>
+            <article class="step" data-encode="4">
+              <span class="index">05</span>
+              <h3 data-lang="th">เมล็ดของเซแกน</h3>
+              <h3 data-lang="en">Sagan’s seeds</h3>
+              <p data-lang="th">หลังติดพาริตี้ ทุกบิตถูก XOR กับสายจาก xorshift128+ เมล็ดคือ 9111934 และ 20121996 วันเกิดกับวันตายของ Carl Sagan การปนนี้ทำให้สี่เบสกระจายใกล้กัน สายเบสชนิดเดียวที่ยาวจะอ่อน และเมล็ดเดิมถอนการปนกลับได้</p>
+              <p data-lang="en">After the parity is attached, every bit is XOR’d with an xorshift128+ stream. The seeds are 9111934 and 20121996, Carl Sagan’s birth and death as numbers. The mix keeps the four bases close to even. A long run of one base weakens the strand, and the same seeds undo it.</p>
+            </article>
+            <article class="step" data-encode="5">
+              <span class="index">06</span>
+              <h3 data-lang="th">สองบิต คือหนึ่งเบส</h3>
+              <h3 data-lang="en">Two bits, one base</h3>
+              <p data-lang="th">00 คือ A, 01 คือ T, 10 คือ C, 11 คือ G ที่เหลือคือสาย 640 เบสที่ขึ้นไปกับจรวด การอ่านกลับเดินทางเดิมย้อนกลับ จากเบสสู่บิต ถอนเมล็ด ซ่อมไบต์ คลายท่อนซ้ำ แล้วโน้ตกลับมา</p>
+              <p data-lang="en">00 is A, 01 is T, 10 is C, 11 is G. What remains is the 640-base strand that flew. Reading it back reverses the path: bases to bits, undo the seeds, repair the bytes, expand the repeats, and the score returns.</p>
             </article>
           </div>
-          <canvas id="helix" aria-hidden="true"></canvas>
+          <div class="encode-panel" id="encode-viz">
+            <div class="scene is-on" data-scene="0">
+              <div class="viz-head">
+                <p class="viz-kicker" data-lang="th">ท่อนเปิด</p>
+                <p class="viz-kicker" data-lang="en">Opening</p>
+                <button type="button" class="sound is-on" id="score-sound" aria-pressed="true">
+                  <span class="when-on" data-lang="th">เสียงโน้ต</span>
+                  <span class="when-off" data-lang="th">ปิดเสียง</span>
+                  <span class="when-on" data-lang="en">Sound on</span>
+                  <span class="when-off" data-lang="en">Sound off</span>
+                </button>
+              </div>
+              <div class="tokens">
+                <span class="tok"><b>E2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok is-mark"><b>H0</b><i>×2</i></span>
+                <span class="tok"><b>G2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok"><b>F#2</b><i data-lang="th">ชาร์ป</i><i data-lang="en">sharp</i></span>
+                <span class="tok is-mark"><b>H0</b><i>×2</i></span>
+                <span class="tok"><b>G2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok"><b>C2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok is-mark"><b>H1</b><i>×4</i></span>
+                <span class="tok"><b>G2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok"><b>D2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok"><b>B2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok"><b>G2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+                <span class="tok"><b>F#2</b><i data-lang="th">ชาร์ป</i><i data-lang="en">sharp</i></span>
+                <span class="tok"><b>D2</b><i data-lang="th">โน้ต</i><i data-lang="en">pitch</i></span>
+              </div>
+              <p class="viz-note" data-lang="th">ท่อนนี้คือสิบสี่สัญลักษณ์แรก และมันซ้ำอีกสามครั้ง</p>
+              <p class="viz-note" data-lang="en">Fourteen symbols. The same phrase comes back three more times.</p>
+            </div>
+
+            <div class="scene" data-scene="1" aria-hidden="true">
+              <p class="viz-kicker" data-lang="th">เก็บครั้งเดียว เรียกด้วย R0</p>
+              <p class="viz-kicker" data-lang="en">Stored once, called with R0</p>
+              <p class="phrase">E2 H0 G2 F#2 H0 G2 C2 H1 G2 D2 B2 G2 F#2 D2</p>
+              <div class="keys"><b>R0</b><b>R0</b><b>R0</b></div>
+              <p class="viz-math"><span>56</span><i>→</i><span>17</span></p>
+              <p class="viz-note" data-lang="th">สิบสี่สัญลักษณ์ คูณสี่ เหลือท่อนที่เก็บไว้ กับกุญแจสามดอก</p>
+              <p class="viz-note" data-lang="en">Fourteen symbols, four times. One stored phrase, and three keys.</p>
+            </div>
+
+            <div class="scene" data-scene="2" aria-hidden="true">
+              <p class="viz-kicker" data-lang="th">สี่บิตสำหรับเสียง สองบิตสำหรับช่วง</p>
+              <p class="viz-kicker" data-lang="en">Four bits of pitch, two of octave</p>
+              <div class="codebook">
+                <span><b>C</b><i>0000</i></span>
+                <span><b>D</b><i>0010</i></span>
+                <span><b>E</b><i>0100</i></span>
+                <span><b>F</b><i>0101</i></span>
+                <span><b>F#</b><i>0110</i></span>
+                <span><b>G</b><i>0111</i></span>
+                <span><b>A</b><i>1001</i></span>
+                <span><b>B</b><i>1011</i></span>
+              </div>
+              <div class="octaves">
+                <span><b>2</b><i>00</i></span>
+                <span><b>3</b><i>01</i></span>
+                <span><b>4</b><i>10</i></span>
+                <span><b>5</b><i>11</i></span>
+              </div>
+              <div class="examples">
+                <p><b>E2</b><code>0100</code><code>00</code></p>
+                <p><b>F#2</b><code>0110</code><code>00</code></p>
+                <p><b>H0</b><code>110000</code><code data-lang="th">เครื่องหมาย</code><code data-lang="en">mark</code></p>
+              </div>
+            </div>
+
+            <div class="scene" data-scene="3" aria-hidden="true">
+              <p class="viz-kicker" data-lang="th">ไบต์ของเพลง แล้วพาริตี้สิบหกไบต์</p>
+              <p class="viz-kicker" data-lang="en">The song’s bytes, then sixteen of parity</p>
+              <p class="viz-label" data-lang="th">ข้อมูล</p>
+              <p class="viz-label" data-lang="en">Data</p>
+              <div class="bytes" id="byte-row"></div>
+              <p class="viz-label" data-lang="th">พาริตี้ 16 ไบต์</p>
+              <p class="viz-label" data-lang="en">Parity, 16 bytes</p>
+              <div class="bytes is-parity" id="parity-row"></div>
+              <p class="viz-note" data-lang="th">ช่องล่างคือที่วางของพาริตี้ ไม่ใช่ผลคำนวณชุดที่สอง สัญลักษณ์ที่กะพริบคือไบต์ที่ถูกพลิก แล้วถูกซ่อม</p>
+              <p class="viz-note" data-lang="en">The lower row is where the parity sits, not a second copy of the algebra. The blinking byte is a flip, then a repair.</p>
+            </div>
+
+            <div class="scene" data-scene="4" aria-hidden="true">
+              <div class="seeds">
+                <p><b>9111934</b><i data-lang="th">9 พฤศจิกายน 1934</i><i data-lang="en">9 November 1934</i></p>
+                <p><b>20121996</b><i data-lang="th">20 ธันวาคม 1996</i><i data-lang="en">20 December 1996</i></p>
+              </div>
+              <div class="xor">
+                <p><i data-lang="th">สัญลักษณ์</i><i data-lang="en">symbols</i><code id="xor-score"></code></p>
+                <p><i data-lang="th">เมล็ด</i><i data-lang="en">seed</i><code id="xor-seed"></code></p>
+                <p><i>XOR</i><code id="xor-out"></code></p>
+              </div>
+              <p class="viz-note" data-lang="th">นี่คือท่อนเปิด สี่สัญลักษณ์แรก ปนกับบิตแรกของเมล็ด สายที่บินถูกปนหลังติดพาริตี้แล้ว</p>
+              <p class="viz-note" data-lang="en">The first four symbols of the opening, mixed with the first bits of the seed. The flown strand is mixed only after the parity is attached.</p>
+            </div>
+
+            <div class="scene scene-helix" data-scene="5" aria-hidden="true">
+              <div class="map4">
+                <p><b>00</b><span>A</span></p>
+                <p><b>01</b><span>T</span></p>
+                <p><b>10</b><span>C</span></p>
+                <p><b>11</b><span>G</span></p>
+              </div>
+              <canvas id="helix"></canvas>
+              <p class="viz-note slice">AGGTGTATGAGGATCGGGTA…</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -146,8 +270,8 @@
           <h2 data-lang="th">ทั้งเพลง อยู่ในความยาวที่แบคทีเรียใช้เป็นเพียงเศษเสี้ยว</h2>
           <h2 data-lang="en">A whole song, in a fraction of a bacterium.</h2>
           <p class="sequence" id="sequence"></p>
-          <p class="note" data-lang="th">สายนี้คือผลจากอัลกอริทึม E. coli มีดีเอ็นเอเกือบ 4 ล้านคู่เบส เพลงนี้อยู่ใน 640</p>
-          <p class="note" data-lang="en">This is the algorithmic strand. E. coli carries nearly four million base pairs. The song fits in 640.</p>
+          <p class="note" data-lang="th">สายนี้คือผลทั้งเส้นจาก goldenrecord E. coli มีดีเอ็นเอเกือบ 4 ล้านคู่เบส เพลงนี้อยู่ใน 640</p>
+          <p class="note" data-lang="en">This is the full strand from goldenrecord. E. coli carries nearly four million base pairs. The song fits in 640.</p>
         </div>
       </section>
 
@@ -160,12 +284,72 @@
           <div class="columns" style="margin-top: 48px">
             <article class="card">
               <h3>Gibson Assembly</h3>
-              <p data-lang="th">ดีเอ็นเอถูกสังเคราะห์เป็นสามชิ้นที่ประกอบเองได้ ทั้งสายที่ประกอบแล้วและชิ้นที่ยังแยก ถูกส่งขึ้นไปด้วยกัน เมื่อกลับลงมา ทีมดูความเสียหายจากรังสี สภาวะไร้น้ำหนัก และแรงสั่นของจรวด แล้วลองถอดรหัส</p>
-              <p data-lang="en">The strand was synthesised as three fragments that can assemble themselves. Both the finished molecule and the separate pieces flew. Back on Earth, the team looked for damage from radiation, weightlessness and the violence of launch, then tried to decode it.</p>
+              <figure class="gibson">
+                <svg viewBox="0 0 520 150" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+                  <g class="piece" style="--x0: -18px; --y0: -28px">
+                    <text x="78" y="36" fill="currentColor" stroke="none" font-size="13">I</text>
+                    <line x1="40" y1="78" x2="198" y2="78" stroke-width="2" />
+                    <line x1="166" y1="78" x2="198" y2="78" stroke-width="5" />
+                  </g>
+                  <g class="piece" style="--x0: 0px; --y0: 26px">
+                    <text x="246" y="36" fill="currentColor" stroke="none" font-size="13">II</text>
+                    <line x1="178" y1="78" x2="346" y2="78" stroke-width="2" />
+                    <line x1="178" y1="78" x2="210" y2="78" stroke-width="5" />
+                    <line x1="314" y1="78" x2="346" y2="78" stroke-width="5" />
+                  </g>
+                  <g class="piece" style="--x0: 18px; --y0: -28px">
+                    <text x="400" y="36" fill="currentColor" stroke="none" font-size="13">III</text>
+                    <line x1="326" y1="78" x2="484" y2="78" stroke-width="2" />
+                    <line x1="326" y1="78" x2="358" y2="78" stroke-width="5" />
+                  </g>
+                </svg>
+                <figcaption data-lang="th">สามชิ้น ปลายมาบรรจบกัน แล้วเหลือสายเดียว</figcaption>
+                <figcaption data-lang="en">Three fragments. The ends meet. One strand.</figcaption>
+              </figure>
+              <p data-lang="th">ดีเอ็นเอถูกสังเคราะห์เป็นสามชิ้นที่ประกอบเองได้ จุดต่อคือปลาย 20 เบสของชิ้นก่อนหน้า ในรูปคู่สมที่อ่านกลับหลัง เพื่อให้ปลายทั้งสองหากันเจอ ทั้งสายที่ประกอบแล้วและชิ้นที่ยังแยก ถูกส่งขึ้นไปด้วยกัน เมื่อกลับลงมา ทีมดูความเสียหายจากรังสี สภาวะไร้น้ำหนัก และแรงสั่นของจรวด แล้วลองถอดรหัส</p>
+              <p data-lang="en">The strand was synthesised as three fragments that can assemble themselves. The join is the last 20 bases of the previous piece, written as the reverse complement, so the two ends can find each other. Both the finished molecule and the separate pieces flew. Back on Earth, the team looked for damage from radiation, weightlessness and the violence of launch, then tried to decode it.</p>
             </article>
             <article class="card">
               <h3 data-lang="th">ความปลอดภัยทางชีวภาพ</h3>
               <h3 data-lang="en">A biosecurity question</h3>
+              <ul class="objects">
+                <li>
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 22 L46 16 L50 46 L14 50 Z" />
+                    <path d="M18 24 L22 46" />
+                    <path d="M14 34 C 24 30, 34 38, 48 32" />
+                  </svg>
+                  <span data-lang="th">ผ้า</span>
+                  <span data-lang="en">Cloth</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20 H46 L52 44 H18 Z" />
+                    <path d="M18 20 L22 44" />
+                    <path d="M30 18 L34 46" />
+                  </svg>
+                  <span data-lang="th">ไมลาร์</span>
+                  <span data-lang="en">Mylar</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M32 10 C 40 18, 54 16, 52 28 C 58 36, 48 52, 34 50 C 22 56, 10 44, 14 32 C 8 20, 22 12, 32 10 Z" />
+                    <path d="M24 28 C 30 26, 36 34, 42 30" />
+                  </svg>
+                  <span data-lang="th">ทองคำเปลว</span>
+                  <span data-lang="en">Gold leaf</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="26" cy="34" r="14" />
+                    <circle cx="26" cy="34" r="4" />
+                    <path d="M40 30 C 48 26, 50 18, 46 12" />
+                    <path d="M46 12 C 52 16, 54 28, 48 36" />
+                  </svg>
+                  <span data-lang="th">เส้นฟิลาเมนต์</span>
+                  <span data-lang="en">Filament</span>
+                </li>
+              </ul>
               <p data-lang="th">อีกชุดซ่อนข้อความดีเอ็นเอไว้บนของธรรมดาในงานอวกาศ ผ้า แผ่นไมลาร์ ทองคำเปลว และเส้นพลาสติกสำหรับพิมพ์สามมิติ ถ้าข้อความยังอ่านได้ แปลว่าของที่ดูไม่มีพิษมีภัยก็อาจพาข้อมูลชีวภาพขึ้นไปได้ นี่คือการถามว่าเราจะตรวจมันเจอได้อย่างไร</p>
               <p data-lang="en">A second set hid the same message on ordinary spaceflight materials: cloth, mylar, gold leaf and a piece of 3D-print filament. If it can still be read, an ordinary object can carry a biological message. The question is how to notice.</p>
             </article>
@@ -261,27 +445,38 @@
         </div>
       </section>
 
-      <section class="section">
-        <div class="wide">
-          <p class="kicker" data-lang="th">แผ่นสัญลักษณ์</p>
-          <p class="kicker" data-lang="en">The plate</p>
-          <h2 data-lang="th">สามคำ ที่แผ่นนั้นพูด</h2>
-          <h2 data-lang="en">Three words the plate is saying</h2>
-          <div class="words">
-            <article>
+      <section class="section" id="mark">
+        <div class="wide patch-layout">
+          <div class="patch-stage">
+            <div id="patch-root"></div>
+          </div>
+          <div class="patch-story">
+            <p class="kicker" data-lang="th">แผ่นสัญลักษณ์</p>
+            <p class="kicker" data-lang="en">The plate</p>
+            <h2 data-lang="th">สามคำ<br />ที่แผ่นนั้นพูด</h2>
+            <h2 data-lang="en">Three words the plate is saying</h2>
+            <p class="patch-phase" id="patch-phase">
+              <b data-lang="th">ก่อนเส้นแรก</b>
+              <b data-lang="en">Before the first line</b>
+              <span data-lang="th">รูปนี้ไม่ใช่ตราประดับ เส้นจะเข้ามาทีละความหมาย</span>
+              <span data-lang="en">This figure is not a decoration. Each line arrives with a meaning.</span>
+            </p>
+          </div>
+          <div class="words patch-words">
+            <article data-mark="analytical">
               <h3>Analytical</h3>
-              <p data-lang="th">คิดเป็นขั้น มีที่มา ใช้แก้ปัญหาที่ชีวิตยื่นมาให้</p>
-              <p data-lang="en">A mind that shows its work, and uses that work on the problems life actually offers.</p>
+              <p data-lang="th">สี่เหลี่ยม คิดเป็นขั้น มีที่มา ใช้แก้ปัญหาที่ชีวิตยื่นมาให้</p>
+              <p data-lang="en">The square. A mind that shows its work, and uses that work on the problems life actually offers.</p>
             </article>
-            <article>
+            <article data-mark="humble">
               <h3>Humble</h3>
-              <p data-lang="th">ยิ่งมองจักรวาล ยิ่งเห็นว่าตัวเองเล็ก คาร์ล เซแกนใช้ข้อนี้สอนให้เรารักคนที่อยู่ข้างกัน</p>
-              <p data-lang="en">The more astronomy you learn, the smaller you become. Carl Sagan thought that was how people learn to care for each other.</p>
+              <p data-lang="th">หกเหลี่ยม ยิ่งมองจักรวาล ยิ่งเห็นว่าตัวเองเล็ก มือที่ประนมคือท่าไหว้</p>
+              <p data-lang="en">The hexagon. The more astronomy you learn, the smaller you become. Palms together are a Thai wai.</p>
             </article>
-            <article>
+            <article data-mark="explorative">
               <h3>Explorative</h3>
-              <p data-lang="th">กางแขน ก้าวออกจากขีดที่ชีววิทยาและสังคมขีดไว้</p>
-              <p data-lang="en">Arms open. A step past the limit biology and society drew first.</p>
+              <p data-lang="th">วงกลม กางแขน ก้าวออกจากขีดที่ชีววิทยาและสังคมขีดไว้</p>
+              <p data-lang="en">The circle. Arms open. A step past the limit biology and society drew first.</p>
             </article>
           </div>
         </div>
@@ -372,6 +567,6 @@
       </div>
     </footer>
 
-    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/main.js?v=33"></script>
   </body>
 </html>
